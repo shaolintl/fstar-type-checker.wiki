@@ -35,4 +35,9 @@ During the internship of Keith Cannon in the Prosecco team of Inria, Paris.
   * establish testing/documentation skills
   * document progress and required resources/papers in this wiki
   * replace ground terms with variables and check possibility of type inference
+ * Programming in ELPI of a simple Hoare logic
+  * understand the [type system](core)
+  * implement it in ELPI
+  * further reading [here](http://prosecco.gforge.inria.fr/personal/hritcu/teaching/mpri-jan2017/slides/out/04/slides04.html)
+  * use it to type check/infer examples (check with Catalin?) 
  * Extend with dependent types, sub-types, etc.
