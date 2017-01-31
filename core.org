@@ -28,7 +28,9 @@ Implicitly assumed everywhere
 
 Γ ⊢ e₁ : Tot t
 Γ ⊢ e₂ : Tot t
+
 —————————————————
+
 Γ ⊢ (e₁ == e2) ok
 
 Γ ⊢ e : Tot bool
