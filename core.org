@@ -34,16 +34,22 @@ Implicitly assumed everywhere
 Γ ⊢ (e₁ == e2) ok
 
 Γ ⊢ e : Tot bool
+
 —————————————————
+
 Γ ⊢ (b2t e) ok
 
 Γ ⊢ f₁ ok
 Γ ⊢ f₂ ok
+
 ——————————————
+
 Γ ⊢ f₁ ∧ f₂ ok
 
 Γ ⊢ f ok
+
 —————————
+
 Γ ⊢ ~f ok
 
 *** Total expressions (Γ ⊢ e : Tot t)
@@ -63,58 +69,80 @@ Implicitly assumed everywhere
 Γ ⊢ upd : heap -> ref int -> int -> Tot heap
 
 x:t ∈ Γ
+
 ————————–———– (T-Var)
+
 Γ ⊢ x : Tot t
 
 Γ,x:t ⊢ e : c
+
 ————————–———–————————–———————————– (T-Fun)
+
 Γ ⊢ fun x -> e : Tot (t -> c)
 
 t = t' -> c  where c is not Tot
 Γ,f:t,x:t' ⊢ e : c
+
 ——––————————–———–————————–————— (T-Rec)
+
 Γ ⊢ rec (f:t) x -> e : Tot t
 
 Γ ⊢ e₁ : Tot (t -> c)
 Γ ⊢ e₂ : Tot t
+
 ————————–———–———————— (T-App)
+
 Γ ⊢ e₁ e₂ : c
 
 Γ ⊢ e : Tot bool
 Γ ⊢ e₁ : Tot t
 Γ ⊢ e₂ : Tot t
+
 ————————–———–————————–————————–– (T-IfTot)
+
 Γ ⊢ if e then e₁ else e₂ : Tot t
 
 *** Stateful expressions (Γ ⊢ e : ST t pre post)
 
 Γ ⊢ e : Tot t
+
 ————————–———–————————–—————————–———————————————————————————————– (T-Lift)
+
 Γ ⊢ e : ST t (fun h₀ -> True) (fun h₀ x h₁ -> h₀ == h₁ ∧ x == e)
 
 Γ ⊢ e : ST t (fun h₀ -> fpre) (fun h₀ x h₁ -> fpost)
 Γ ⊧ (∀h₀. fpre' ⇒ fpre) ∧ (∀h₀ x h₁. fpost ⇒ fpost')
+
 ————————–———–————————–—————————–—————————————————————— (T-Consequence)
+
 Γ ⊢ e : ST t (fun h₀ -> fpre') (fun h₀ x h₁ -> fpost')
 
 Γ ⊢ e : Tot (ref int)
+
 ————————–———–————————–—————————–———————————————————————————————–—————————– (T-Read)
+
 Γ ⊢ !e : ST int (fun h₀ -> True) (fun h₀ x h₁ -> h₀ == h₁ ∧ x == sel h₀ e)
 
 Γ ⊢ e₁ : Tot (ref int)
 Γ ⊢ e₂ : Tot int
+
 ————————–———–————————–—————————–———————————————————————————————–—————————–—– (T-Update)
+
 Γ ⊢ e₁ := e₂ : ST unit (fun h₀ -> True) (fun h₀ () h₁ -> h₁ == upd h₀ e₁ e₂)
 
 Γ ⊢ e : Tot bool
 Γ ⊢ e₁ : ST t (fun h₀ -> fpre ∧  b2t e) (fun h₀ x h₁ -> fpost)
 Γ ⊢ e₂ : ST t (fun h₀ -> fpre ∧ ~b2t e) (fun h₀ x h₁ -> fpost)
+
 ————————–———–————————–———————————————————–——————————————————————————— (T-IfST)
+
 Γ ⊢ if e then e₁ else e₂ : ST (fun h₀ -> fpre) (fun h₀ x h₁ -> fpost)
 
       Γ ⊢ e₁ : ST t₁ (fun h₀ -> fpre₁) (fun h₀ x₁ h₁ -> fpost₁)
 Γ,x₁:t₁ ⊢ e₂ : ST t₂ (fun h₁ -> fpre₂) (fun h₁ x₂ h₂ -> fpost₂)
+
 –————————–———–————————–—————————–—————————————————————————————–———— (T-Let)
+
 Γ ⊢ let x₁ = e₁ in e₂ :
   ST t₂ (fun h₀ -> fpre₁ ∧ ∀x₁ h₁. fpost₁ ⇒ fpre₂)
         (fun h₀ x₂ h₂ -> fpre₁ ⇒ ∃x₁ h₁. fpost₁ ∧ (fpre₂ ⇒ fpost₂))
@@ -182,7 +210,9 @@ val swap : r₁:ref int -> r₂:ref int -> ST unit
 Γ ⊧ (∀h₀. True ⇒ True) ∧
     (∀h₀ x h₄. h₄ == upd (upd h₀ r₁ (sel h₀ r₂)) r₂ (sel h₀ r₁)
              ⇒ sel h₄ r₁ = sel h₀ r₂  ∧  sel h₄ r₂ = sel h₀ r₁)
+
 ——————————————————————————————————————————————–——————————————– (T-Consequence)
+
 val swap : r₁:ref int -> r₂:ref int -> ST unit
     (requires (fun h₀ -> True))
     (ensures (fun h₀ _ h₄ -> sel h₄ r₁ = sel h₀ r₂ ∧ sel h₄ r₂ = sel h₀ r₁))
@@ -237,32 +267,44 @@ val swap : r₁:ref int -> r₂:ref int -> ST unit
 ** Typing stateful expressions
 
 Γ ⊢ e : Tot t
+
 ————————–———–————————–————————— (T-Lift)
+
 Γ ⊢ e : ST t (fun p h -> p e h)
 
 Γ ⊢ e : ST t wp
 Γ ⊧ (∀p h. wp' p h  ⇒ wp p h)
+
 ————————–———–————————–——————— (T-Consequence)
+
 Γ ⊢ e : ST t wp'
 
 Γ ⊢ e : Tot (ref int)
+
 ————————–———–————————–—————————–—————————– (T-Read)
+
 Γ ⊢ !e : ST int (fun p h -> p (sel h e) h)
 
 Γ ⊢ e₁ : Tot (ref int)
 Γ ⊢ e₂ : Tot int
+
 ————————–———–————————–—————————–—————————————————————– (T-Update)
+
 Γ ⊢ e₁ := e₂ : ST unit (fun p h -> p () (upd h e₁ e₂))
 
       Γ ⊢ e₁ : ST t₁ wp₁
 Γ,x₁:t₁ ⊢ e₂ : ST t₂ wp₂
+
 –————————–———–————————–—————————–—————————–——————————————————– (T-Let)
+
 Γ ⊢ let x₁ = e₁ in e₂ : ST t₂ (fun p -> wp₁ (fun x₁ -> wp₂ p))
 
 Γ ⊢ e : Tot bool
 Γ ⊢ e₁ : ST t₁ wp₁
 Γ ⊢ e₂ : ST t₂ wp₂
+
 –————————–———–—————————-—–—————————–—————————–——————————————————–————– (T-IfST)
+
 Γ ⊢ if e then e₁ else e₂ : ST t₂ (fun p -> if e then wp₁ p else wp₂ p)
 
 ** Swap example
@@ -335,7 +377,9 @@ val swap : r₁:ref int -> r₂:ref int -> ST unit
     ⇔ (∀p h₀. p () (upd (upd h₀ r₁ (sel h₀ r₂)) r₂ (sel h₀ r₁)) ⇒
               p () (upd (upd h₀ r₁ (sel h₀ r₂)) r₂ (sel h₀ r₁)))
     ⇔ True
+
 ——————————————————————————————————————————————–——————————————–—————– (T-Consequence)
+
 val swap : r₁:ref int -> r₂:ref int -> ST unit
     (fun p h₀ -> ∀h₄. sel h₄ r₁ = sel h₀ r₂ ∧ sel h₄ r₂ = sel h₀ r₁ ⇒ p x h₄)
 
@@ -451,11 +495,14 @@ ST' t pre post =
 
       Γ ⊢ e₁ : ST' t₁ (fun h₀ -> fpre₁) (fun h₀ x₁ h₁ -> fpost₁)
 Γ,x₁:t₁ ⊢ e₂ : ST' t₂ (fun h₁ -> fpre₂) (fun h₁ x₂ h₂ -> fpost₂)
+
 –————————–———–————————–—————————–—————————————————————————————–————– (T-Let)
+
 Γ ⊢ let x₁ = e₁ in e₂ : ST' t₂ (fun h₀ -> fpre) (fun h₀ x h₂ -> fpost)
 
       Γ ⊢ e₁ : ST t₁ (fun post h₀ -> fpre₁ h₀ ∧ ∀x₁ h₁. fpost₁ h₀ x₁ h₁ ⇒ post x₁ h₁) = wp₁
 Γ,x₁:t₁ ⊢ e₂ : ST t₂ (fun post h₁ -> fpre₂ h₁ ∧ ∀x₂ h₂. fpost₂ h₁ x₂ h₂ ⇒ post x₂ h₂) = wp₂
+
 ———————————————————–————————–———–————————–—————————–—————————————————————————————– (T-Let)
 Γ ⊢ let x₁ = e₁ in e₂ : ST t₂ wp
 
@@ -483,7 +530,9 @@ if we plug in the WPs above we get:
 
       Γ ⊢ e₁ : ST t₁ (fun h₀ -> fpre₁) (fun h₀ x₁ h₁ -> fpost₁)
 Γ,x₁:t₁ ⊢ e₂ : ST t₂ (fun h₁ -> fpre₂) (fun h₁ x₂ h₂ -> fpost₂)
+
 –————————–———–————————–—————————–—————————————————————————————–————–————————— (T-Let)
+
 Γ ⊢ let x₁ = e₁ in e₂ : ST t₂
   (fun h₀ -> fpre₁ h₀ ∧ ∀x₁ h₁. fpost₁ h₀ x₁ h₁ ⇒ fpre₂ h₁)
   (fun h₀ x₂ h₂ -> fpre₁ h₀ ⇒ ∃x₁ h₁. fpost₁ h₀ x₁ h₁ ∧ (fpre₂ h₁ ⇒ fpost₂ h₁ x₂ h₂))
@@ -492,13 +541,17 @@ if we plug in the WPs above we get:
 
       Γ ⊢ e₁ : ST t₁ (fun h₀ -> fpre₁) (fun h₀ x₁ h₁ -> fpost₁)
 Γ,x₁:t₁ ⊢ e₂ : ST t₂ (fun h₁ -> fpre₂) (fun h₁ x₂ h₂ -> fpost₂)
+
 –————————–———–————————–—————————–—————————————————————————————–——————– (T-Let template)
+
 Γ ⊢ let x₁ = e₁ in e₂ : ST' t₂ (fun h₀ -> fpre) (fun h₀ x₂ h₂ -> fpost)
                       = ST  t₂ (fun p h₀ -> fpre h₀ ∧ (∀x₂ h₂. fpost h₀ x₂ h₂ ⇒ p x₂ h₂))
 
       Γ ⊢ e₁ : ST t₁ (fun post h₀ -> fpre₁ h₀ ∧ ∀x₁ h₁. fpost₁ h₀ x₁ h₁ ⇒ post x₁ h₁) = wp₁
 Γ,x₁:t₁ ⊢ e₂ : ST t₂ (fun post h₁ -> fpre₂ h₁ ∧ ∀x₂ h₂. fpost₂ h₁ x₂ h₂ ⇒ post x₂ h₂) = wp₂
+
 –————————–———–————————–—————————–—————————————————————————————–———— (T-Let on WPs)
+
 Γ ⊢ let x₁ = e₁ in e₂ : ST  t₂ (fun p h₀ -> fpre₁ h₀ ∧ (∀x₁ h₁. fpost₁ h₀ x₁ h₁ ⇒ fpre₂ h₁ ∧ ∀x₂ h₂. fpost₂ h₁ x₂ h₂ ⇒ p x₂ h₂))
 
 Problem: find fpre₁, fpost₁, fpre₂, fpost₂ in terms of fpre and fpost so that
