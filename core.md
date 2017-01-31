@@ -1,6 +1,6 @@
 * Hoare style
 
-Copied from [http://prosecco.gforge.inria.fr/personal/hritcu/teaching/mpri-jan2017/]
+Copied from http://prosecco.gforge.inria.fr/personal/hritcu/teaching/mpri-jan2017/
 
 ** Syntax
 
