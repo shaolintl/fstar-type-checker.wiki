@@ -15,6 +15,5 @@ Consult this page for references and advice in understanding the historical and 
 
 ## On Implementing HO-Logic in the Lambda-Prolog Language
 * _Programming with Higher-Order Logic_, Dale Miller & Gopalan Nadathur
-
 ### On ELPI
 * _ELPI: fast, Embeddable, Prolog Interpreter_, Cvetan Dunchev, Ferruccio Guidi, Claudio Sacerdoti Coen, Enrico Tassi
