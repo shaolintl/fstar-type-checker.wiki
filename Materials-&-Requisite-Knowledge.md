@@ -1,4 +1,4 @@
-Consult this page for references and advice in understanding the historical and technical background behind today's research in type systems.
+Consult this page for references and advice in understanding the historical and technical background behind today's research in type systems. Certain texts, like the more mathematical ones and those on particular programming languages, are included to provide the proper context. For instance, the text in Prolog is a recommended read to accentuate, for the learner, the expressivity of the expanded logical language that serves as the basis for Prolog's higher-order counterpart.
 
 ## Introduction to Mathematical Foundations
 * _An Introduction to Mathematical Logic_, Richard E. Hodel
