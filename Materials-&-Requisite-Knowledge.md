@@ -8,6 +8,8 @@ Consult this page for references and advice in understanding the historical and 
 * _Programming in Prolog_, William F. Clocksin, Christopher S. Mellish
 * _Types and Programming Languages_, Benjamin C. Pierce
 * _Advanced Topics in Types and Programming Languages_, Pierce
+* _Introduction to Lambda Calculus_, Henk Barendregt & Erik Barendsen
+* Type theory lectures series (https://www.youtube.com/watch?v=ev7AYsLljxk&t=1115s)
 
 
 ## On Implementing HO-Logic in the Lambda-Prolog Language
