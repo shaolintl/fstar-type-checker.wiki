@@ -2,6 +2,7 @@ Consult this page for references and advice in understanding the historical and 
 
 ## Introduction to Mathematical Foundations
 * _An Introduction to Mathematical Logic_, Richard E. Hodel
+* _From Sets to Types to Categories to Sets_, Steve Awodey
 
 ## Type Theory/Programming Languages
 * _Introduction to Objective Caml_, Jason Hickey
@@ -15,3 +16,5 @@ Consult this page for references and advice in understanding the historical and 
 ## On Implementing HO-Logic in the Lambda-Prolog Language
 * _Programming with Higher-Order Logic_, Dale Miller & Gopalan Nadathur
 
+## On ELPI
+* _ELPI: fast, Embeddable, Prolog Interpreter_, Cvetan Dunchev, Ferruccio Guidi, Claudio Sacerdoti Coen, Enrico Tassi
