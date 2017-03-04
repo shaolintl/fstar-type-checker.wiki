@@ -3,6 +3,8 @@
 ## Accomplishments
 
 ## Challenges
+* Traversing a thicket of jargon
+* Impressively poor documentation on many advanced topics
 
 ## Skills Developed
 * Reviewed use of Git version control system
