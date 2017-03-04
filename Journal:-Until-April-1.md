@@ -2,7 +2,7 @@
 
 ## Accomplishments
 
-## Technical Issues
+## Challenges
 
 ## Skills Developed
 * Reviewed use of Git version control system
