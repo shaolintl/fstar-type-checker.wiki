@@ -1,6 +1,7 @@
 ## Overview
 
 ## Accomplishments
+* Literacy in Operational Semantics
 
 ## Challenges
 * Traversing a thicket of jargon and notation
