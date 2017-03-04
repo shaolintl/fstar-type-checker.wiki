@@ -3,7 +3,7 @@
 ## Accomplishments
 
 ## Challenges
-* Traversing a thicket of jargon
+* Traversing a thicket of jargon and notation
 * Impressively poor documentation on many advanced topics
 
 ## Skills Developed
