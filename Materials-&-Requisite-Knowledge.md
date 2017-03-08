@@ -11,10 +11,11 @@ Consult this page for references and advice in understanding the historical and 
 * _Advanced Topics in Types and Programming Languages_, Pierce
 * _Introduction to Lambda Calculus_, Henk Barendregt & Erik Barendsen
 * Type theory lectures series (https://www.youtube.com/watch?v=ev7AYsLljxk&t=1115s)
+*_Interactive Theorem Proving and Program Development: Coq'Art: The Calculus of Inductive Constructions_, Yves Bertot, Pierre Castéran, G. Huet, C. Paulin-Mohring
 
 
 ## On Implementing HO-Logic
-* _Programming with Higher-Order Logic_, Dale Miller & Gopalan Nadathur
+* _Programming with Higher-Order Logic_, Dale Miller, Gopalan Nadathur
 
 ### On ELPI
 * _ELPI: fast, Embeddable, Prolog Interpreter_, Cvetan Dunchev, Ferruccio Guidi, Claudio Sacerdoti Coen, Enrico Tassi
