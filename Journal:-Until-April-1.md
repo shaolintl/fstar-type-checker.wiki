@@ -1,6 +1,6 @@
-## Overview
+## Reflection
 
-## Accomplishments
+
 
 ## Challenges
 * Traversing a thicket of jargon and notation
@@ -8,3 +8,4 @@
 
 ## Skills Practiced
 * Reviewed use of Git version control system
+* See materials page for topics
