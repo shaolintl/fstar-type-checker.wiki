@@ -8,4 +8,5 @@
 
 ## Skills Practiced
 * Reviewed use of Git version control system
+* Learned advanced material and introductory material concurrently
 * See materials page for topics
