@@ -11,5 +11,6 @@ let rec simple n =
 ## Technical Issues
 
 ## Skills Developed
+
 *OCaml and its data structures
 *Implementing elementary type systems in ELPI
