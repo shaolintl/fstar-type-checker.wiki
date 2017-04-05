@@ -12,5 +12,5 @@ let rec simple n =
 
 ## Skills Developed
 
-*OCaml and its data structures
-*Implementing elementary type systems in ELPI
+* OCaml and its data structures
+* Implementing elementary type systems in ELPI
