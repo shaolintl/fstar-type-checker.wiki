@@ -6,7 +6,7 @@ _Bullet points for later use in expository format in final essay_
 ## Tasks for the Month
 _Insert in order of dependency_
 * Write type checker in ELPI for limited type systems like the Lambda-pi system [here](https://www.andres-loeh.de/LambdaPi/LambdaPi.pdf)
-* Study "Dependent Types" chapter from _Advanced Topics in Types and Programming Languages_ (Pierce et al.) also Part 6 in [introductory text](https://en.wikipedia.org/wiki/Types_and_Programming_Languages_
+* Study "Dependent Types" chapter from _Advanced Topics in Types and Programming Languages_ (Pierce et al.) also Part 6 in [introductory text](https://en.wikipedia.org/wiki/Types_and_Programming_Languages)
 * Fully type check the following F* program by extending this [proof](https://github.com/FStarLang/FStar/wiki/_proof_ex) using the type checking rules of [micro-F*](https://www.fstar-lang.org/papers/mumon/metatheory/micro-fstar.txt) and [EMF*](https://www.fstar-lang.org/papers/dm4free/dm4f-sec3-emf-subject-reduction.txt).
 ```
 val simple: x:int{x>=0} -> Tot int                                                                                                            
