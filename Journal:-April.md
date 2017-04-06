@@ -18,8 +18,9 @@ let rec simple n =
 * _probably beginning May & onward_ Compile subset of F* into LP 
 
 ## Technical Issues & Questions
-* Run-time context expansion and evaluation in ELPI
+* ELPI: Run-time context expansion and evaluation
+* ELPI: type annotations with "of" predicate vs. type declaration
 
 ## Skills Developed
-* OCaml and its data structures
+* OCaml and data structures
 * Implementing elementary type systems in ELPI
