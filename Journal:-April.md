@@ -14,7 +14,7 @@ let rec simple n =
   if n = 0 then 1 else n + (simple (n - 1))
 
 ```
-* Compare type system in the aforementioned Pierce chapter with the rules seen in F*
+* Compare type systems in the aforementioned Pierce chapter with the rules seen in F*
 * _probably beginning May & onward_ Compile subset of F* into LP 
 
 ## Technical Issues & Questions
