@@ -3,7 +3,7 @@ _Bullet points for later use in expository format in final essay_
 * How do academics, moreover researchers, measure their sense of productivity?
 * Appreciating an idea is far above merely having some cognitive understanding, and nothing replaces time and experience
 
-## Tasks for the month
+## Tasks for the Month
 _Insert in order of dependency_
 * Write type checker in ELPI for limited type systems like the Lambda-pi system [here](https://www.andres-loeh.de/LambdaPi/LambdaPi.pdf)
 * Study "Dependent Types" chapter from _Advanced Topics in Types and Programming Languages_ (Pierce et al.)
