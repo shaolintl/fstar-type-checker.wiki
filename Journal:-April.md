@@ -18,6 +18,7 @@ let rec simple n =
 * _probably beginning May & onward_ Compile subset of F* into LP 
 
 ## Technical Issues & Questions
+* Run-time context expansion and evaluation in ELPI
 
 ## Skills Developed
 * OCaml and its data structures
