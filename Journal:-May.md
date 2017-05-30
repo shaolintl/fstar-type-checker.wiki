@@ -6,6 +6,10 @@
 * Post VC's from F* programs
 
 ## Technical Issues & Questions
+* To think about: how to handle syntax/data types from F* in ELPI environment
+* To think about: how to handle constraints which are usually passed to Z3 - rule for Z3?
+* Unannotated/annotated F* terms
+* F* dependencies/namespace issues
 
 ## Skills Developed
 * F* & ELPI Programming
