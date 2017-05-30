@@ -21,6 +21,7 @@ Consult this page for references and advice in understanding the historical and 
 
 ### On ELPI
 * _ELPI: fast, Embeddable, Prolog Interpreter_, Cvetan Dunchev, Ferruccio Guidi, Claudio Sacerdoti Coen, Enrico Tassi
+* _Implementing Type Theory in Higher Order Constraint Logic Programming_, Guidi, Coen, Tassi
 
 ### 
 
