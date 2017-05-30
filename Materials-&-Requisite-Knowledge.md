@@ -4,7 +4,7 @@ Consult this page for references and advice in understanding the historical and 
 * _An Introduction to Mathematical Logic_, Richard E. Hodel
 * _From Sets to Types to Categories to Sets_, Steve Awodey
 
-## Type Theory/Programming Languages
+## Intro to Type Theory/Programming Languages
 * _Introduction to Objective Caml_, Jason Hickey
 * _Programming in Prolog_, William F. Clocksin, Christopher S. Mellish
 * _Types and Programming Languages_, Benjamin C. Pierce
@@ -13,6 +13,8 @@ Consult this page for references and advice in understanding the historical and 
 * Type theory lectures series (https://www.youtube.com/watch?v=ev7AYsLljxk&t=1115s)
 * _Interactive Theorem Proving and Program Development: Coq'Art: The Calculus of Inductive Constructions_, Yves Bertot, Pierre Castéran, G. Huet, C. Paulin-Mohring
 
+## Type Calculi 
+* [_Introduction to the Calculus of Inductive Constructions_](https://hal.inria.fr/hal-01094195/file/CIC.pdf), Christine Paulin-Mohring
 
 ## On Implementing HO-Logic
 * _Programming with Higher-Order Logic_, Dale Miller, Gopalan Nadathur
